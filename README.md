@@ -144,7 +144,7 @@ D̂ᵢ = P̂ · (pᵢ · Tᵢ / Σⱼ₌₁ᴺ(pⱼ · Tⱼ)) · Vᵢ
 
 ```rust
 pub enum FundingMechanism {
-    BlockRewardPercentage { percentage: Decimal },  // e.g., 1% of 6.25 BTC
+    BlockRewardPercentage { percentage: Decimal },  // e.g., 1% of 3.125 BTC (current subsidy since the April 2024 halving)
     TransactionFeeShare { percentage: Decimal },     // e.g., 5% of tx fees
     Hybrid { /* combination */ },                    // Best of both
     Voluntary,                                       // Direct contributions
@@ -157,9 +157,9 @@ pub enum FundingMechanism {
 
 | Timeframe | Calculation | Total Contribution |
 |-----------|-------------|-------------------|
-| Per Block | 6.25 BTC × 1% | 0.0625 BTC (6.25M sats) |
-| Daily | 0.0625 BTC × 144 blocks | 9 BTC (900M sats) |
-| Annual | 9 BTC × 365 days | **3,285 BTC** |
+| Per Block | 3.125 BTC × 1% | 0.03125 BTC (3.125M sats) |
+| Daily | 0.03125 BTC × 144 blocks | 4.5 BTC (450M sats) |
+| Annual | 4.5 BTC × 365 days | **1,642.5 BTC** |
 
 ---
 
@@ -587,7 +587,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Process a block contribution
     let contribution = pool.process_block_contribution(
         "FoundryUSA",
-        625_000_000,  // 6.25 BTC block reward
+        312_500_000,  // 3.125 BTC block reward
         50_000_000,   // 0.5 BTC in fees
         800_000,      // Block height
     )?;
@@ -595,8 +595,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("Contribution to pool: {} sats", contribution);
     println!("Total pool balance: {} sats", pool.get_pool_balance());
     
-    // Contribution to pool: 6_250_000 sats (1% of 6.25 BTC)
-    // Total pool balance: 6_250_000 sats
+    // Contribution to pool: 3_125_000 sats (1% of 3.125 BTC)
+    // Total pool balance: 3_125_000 sats
     
     Ok(())
 }
